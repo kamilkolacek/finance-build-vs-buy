@@ -1,0 +1,57 @@
+{
+  "$comment": "Readiness checks from docs/scoring.md. They describe the company, not the options, so they are checked before scoring. A failed or partial check lowers confidence, adds contingency to one-time TCO costs, and becomes a prerequisite. Contingency percentages are practitioner estimates.",
+  "version": "1.0.0",
+  "checks": [
+    {
+      "id": "ownership",
+      "name": "Named admin with protected time, plus a sponsor who settles scope disputes",
+      "pass": { "all": [ { "q": "own.admin", "is": "yes_protected" }, { "q": "own.sponsor", "is": "yes" } ] },
+      "partial": { "never": true },
+      "onFail": {
+        "blocks": ["replace", "build", "hybrid"],
+        "prerequisite": "Name a platform admin with protected time and an executive sponsor who settles scope disputes."
+      }
+    },
+    {
+      "id": "hierarchy",
+      "name": "One signed-off hierarchy and one definition per key metric",
+      "pass": { "q": "own.hierarchy", "is": "yes" },
+      "partial": { "q": "own.hierarchy", "is": "partial" },
+      "onFail": {
+        "contingencyPct": 10,
+        "confidenceDrop": 1,
+        "prerequisite": "Agree and sign off one hierarchy and one definition for each key metric."
+      },
+      "onPartial": {
+        "contingencyPct": 5,
+        "confidenceDrop": 1,
+        "prerequisite": "Finish signing off the hierarchy and key metric definitions."
+      }
+    },
+    {
+      "id": "gl_tie",
+      "name": "Last closed period ties to the GL at the planning level without manual adjustments",
+      "pass": { "q": "own.glTie", "is": "yes" },
+      "partial": { "q": "own.glTie", "is": "minor" },
+      "onFail": {
+        "contingencyPct": 10,
+        "confidenceDrop": 1,
+        "prerequisite": "Make actuals tie to the GL at the planning level without manual adjustments."
+      },
+      "onPartial": {
+        "contingencyPct": 5,
+        "confidenceDrop": 1,
+        "prerequisite": "Remove the remaining manual adjustments needed to tie actuals to the GL."
+      }
+    }
+  ],
+  "combined": [
+    {
+      "id": "hierarchy_and_gl",
+      "name": "Both the hierarchy and GL checks fail",
+      "when": { "all": [ { "q": "own.hierarchy", "is": "no" }, { "q": "own.glTie", "is": "no" } ] },
+      "blocks": ["replace", "build", "hybrid"],
+      "prerequisite": "Fix the hierarchy and the GL tie-out before any migration or build."
+    }
+  ]
+}

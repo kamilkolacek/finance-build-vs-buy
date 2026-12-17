@@ -1,0 +1,14 @@
+{
+  "$comment": "Default criterion weights from the README. Users can change every weight in the app; weights are renormalized to 100 before scoring.",
+  "version": "1.0.0",
+  "total": 100,
+  "weights": {
+    "ownership": 25,
+    "gap_fit": 20,
+    "tco": 20,
+    "disruption": 10,
+    "controls": 10,
+    "integration": 10,
+    "roadmap": 5
+  }
+}

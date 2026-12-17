@@ -1,0 +1,254 @@
+{
+  "$comment": "Criterion definitions, the 1-5 rubric, and the deterministic rules that turn intake answers into a 1-5 score per option. Adjustments are practitioner judgment, not benchmarks. Scores are clamped to 1-5 after all adjustments. See docs/data-model.md for the rule and condition language.",
+  "version": "1.0.0",
+  "scale": { "min": 1, "max": 5 },
+  "criteria": [
+    {
+      "id": "ownership",
+      "name": "Ownership fit",
+      "question": "Can your team run this option?",
+      "description": "Whether the people who will own the option after go-live exist, have protected time, and have the skills it needs: model builders for a platform, engineers for warehouse apps and agents.",
+      "rubric": {
+        "1": "No named owner, and the option needs skills the team does not have and cannot easily hire.",
+        "2": "An owner exists but has no protected time, or the skills are thin and hard to hire.",
+        "3": "A named owner with some capacity; skills are partly in house and the rest can be hired or contracted.",
+        "4": "A named admin with protected time and a sponsor; the needed skills are in house or readily hired.",
+        "5": "A proven owning team already runs this kind of solution, with depth beyond one person."
+      },
+      "rules": {
+        "keep": {
+          "method": { "type": "fixed", "value": 3 },
+          "adjustments": [
+            { "when": { "q": "own.admin", "is": "yes_protected" }, "delta": 1, "reason": "Named admin with protected time" },
+            { "when": { "q": "own.admin", "is": "none" }, "delta": -1, "reason": "No named admin for the current platform" },
+            { "when": { "q": "own.modelBuilders", "gte": 2 }, "delta": 0.5, "reason": "Two or more internal model builders on the current platform" },
+            { "when": { "q": "own.modelBuilders", "lt": 1 }, "delta": -0.5, "reason": "No internal model builders; fully reliant on partners" },
+            { "when": { "ref": "current.talent", "gte": 4 }, "delta": 0.5, "reason": "Current platform skills are easy to hire" }
+          ]
+        },
+        "replace": {
+          "method": { "type": "fixed", "value": 3 },
+          "adjustments": [
+            { "when": { "q": "own.admin", "is": "yes_protected" }, "delta": 0.5, "reason": "Named admin with protected time to own the new platform" },
+            { "when": { "q": "own.admin", "is": "none" }, "delta": -1.5, "reason": "No named admin to own a new platform" },
+            { "when": { "q": "own.sponsor", "is": "no" }, "delta": -1, "reason": "No sponsor to settle scope disputes during a migration" },
+            { "when": { "ref": "target.talent", "gte": 4 }, "delta": 0.5, "reason": "Target platform skills are easy to hire" },
+            { "when": { "ref": "target.talent", "lte": 2 }, "delta": -0.5, "reason": "Target platform talent pool is small" }
+          ]
+        },
+        "build": {
+          "method": { "type": "lookup", "q": "own.engineering", "map": { "none": 1, "shared_bi": 2.5, "dedicated_finance_data": 4 } },
+          "adjustments": [
+            { "when": { "q": "own.warehouseFinance", "in": ["curated_actuals", "finance_data_product"] }, "delta": 0.5, "reason": "Finance data is already curated in the warehouse" },
+            { "when": { "q": "own.admin", "is": "none" }, "delta": -1, "reason": "No named finance owner for the apps and agents" },
+            { "when": { "q": "own.sponsor", "is": "no" }, "delta": -0.5, "reason": "No sponsor to prioritize the build backlog" }
+          ]
+        },
+        "hybrid": {
+          "method": { "type": "mean", "of": ["replace", "build"] },
+          "adjustments": [
+            { "when": { "always": true }, "delta": -0.25, "reason": "Two things to own: a new platform and a warehouse layer" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gap_fit",
+      "name": "Fit to the named gaps",
+      "question": "How well does this option close the business-critical gaps you named?",
+      "description": "Average, across the gaps you selected, of how well the option covers each one. Platform coverage comes from the vendor profile assessments; build coverage comes from data/scoring/buildability.json.",
+      "rubric": {
+        "1": "Does not address the named gaps.",
+        "2": "Addresses them with heavy workarounds or custom effort.",
+        "3": "Addresses most of them adequately.",
+        "4": "Addresses them well, with minor workarounds.",
+        "5": "A strong, native fit for every named gap."
+      },
+      "rules": {
+        "keep": {
+          "method": { "type": "gapFit", "platform": "current", "withBuild": false },
+          "adjustments": [
+            { "when": { "q": "current.optimized", "in": ["partially", "never"] }, "delta": 0.5, "reason": "Some capability is untapped because the current model was never fully optimized" }
+          ]
+        },
+        "replace": {
+          "method": { "type": "gapFit", "platform": "target", "withBuild": false },
+          "adjustments": []
+        },
+        "build": {
+          "method": { "type": "gapFit", "platform": "current", "withBuild": true },
+          "adjustments": []
+        },
+        "hybrid": {
+          "method": { "type": "gapFit", "platform": "target", "withBuild": true },
+          "adjustments": []
+        }
+      }
+    },
+    {
+      "id": "tco",
+      "name": "5-year TCO",
+      "question": "What does this option cost over five years, all in?",
+      "description": "Scored from the base-case 5-year TCO. The cheapest viable option scores 5; each option loses one point for every 12.5% it costs above the cheapest, down to 1 at 50% or more above.",
+      "rubric": {
+        "1": "50% or more above the cheapest viable option.",
+        "2": "About 37.5% above the cheapest.",
+        "3": "About 25% above the cheapest.",
+        "4": "About 12.5% above the cheapest.",
+        "5": "The cheapest viable option."
+      },
+      "rules": {
+        "keep": { "method": { "type": "tcoRank" }, "adjustments": [] },
+        "replace": { "method": { "type": "tcoRank" }, "adjustments": [] },
+        "build": { "method": { "type": "tcoRank" }, "adjustments": [] },
+        "hybrid": { "method": { "type": "tcoRank" }, "adjustments": [] }
+      }
+    },
+    {
+      "id": "disruption",
+      "name": "Disruption, adoption, and time to value",
+      "question": "How much does this option disrupt the planning calendar, and how soon does it pay off?",
+      "description": "Migrations disrupt more than extensions. Concurrent change events, broad process scope, large user bases, and long implementations all add risk.",
+      "rubric": {
+        "1": "A long, broad migration during other major change; value arrives after a year or more.",
+        "2": "A full migration with a typical timeline; first value in 9 to 12 months.",
+        "3": "Moderate change for planners; first value in 6 to 9 months.",
+        "4": "Limited change for planners; first value within a quarter or two.",
+        "5": "Little visible change for planners; value within weeks."
+      },
+      "rules": {
+        "keep": {
+          "method": { "type": "fixed", "value": 5 },
+          "adjustments": [
+            { "when": { "q": "current.optimized", "is": "never" }, "delta": -1, "reason": "A model rebuild will change how planners work" }
+          ]
+        },
+        "replace": {
+          "method": { "type": "fixed", "value": 2 },
+          "adjustments": [
+            { "when": { "q": "timing.events", "includesAny": ["erp_change", "reorg", "acquisition", "leadership_turnover", "budget_season_golive"] }, "delta": -1, "reason": "Other major change is under way" },
+            { "when": { "ref": "target.implementationMonths.base", "gt": 9 }, "delta": -0.5, "reason": "Typical implementation for this platform is longer than 9 months" },
+            { "when": { "ref": "target.implementationMonths.base", "lte": 5 }, "delta": 0.5, "reason": "Typical implementation for this platform is 5 months or less" },
+            { "when": { "q": "current.processes", "countGte": 6 }, "delta": -0.5, "reason": "Six or more processes to migrate" },
+            { "when": { "q": "profile.planners", "gt": 500 }, "delta": -0.5, "reason": "More than 500 planners to retrain" }
+          ]
+        },
+        "build": {
+          "method": { "type": "fixed", "value": 4 },
+          "adjustments": [
+            { "when": { "q": "timing.events", "includesAny": ["erp_change", "reorg", "acquisition", "leadership_turnover", "budget_season_golive"] }, "delta": -0.5, "reason": "Other major change is under way" },
+            { "when": { "q": "own.warehouseFinance", "in": ["none", "raw_landed"] }, "delta": -0.5, "reason": "Finance data must be modeled in the warehouse before apps deliver value" }
+          ]
+        },
+        "hybrid": {
+          "method": { "type": "fixed", "value": 2 },
+          "adjustments": [
+            { "when": { "q": "timing.events", "includesAny": ["erp_change", "reorg", "acquisition", "leadership_turnover", "budget_season_golive"] }, "delta": -1, "reason": "Other major change is under way" },
+            { "when": { "ref": "target.implementationMonths.base", "gt": 9 }, "delta": -0.5, "reason": "Typical implementation for this platform is longer than 9 months" },
+            { "when": { "ref": "target.implementationMonths.base", "lte": 5 }, "delta": 0.5, "reason": "Typical implementation for this platform is 5 months or less" },
+            { "when": { "q": "current.processes", "countGte": 6 }, "delta": -0.5, "reason": "Six or more processes to migrate" },
+            { "when": { "q": "profile.planners", "gt": 500 }, "delta": -0.5, "reason": "More than 500 planners to retrain" },
+            { "when": { "always": true }, "delta": -0.25, "reason": "Two workstreams run at once" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "controls",
+      "name": "Controls and auditability",
+      "question": "Can this option meet your audit, SOX, and access-control requirements?",
+      "description": "Audit trails, workflow and approvals, role-based security, change management, and SOC reports. Custom apps start lower because every control must be designed, documented, and tested by you.",
+      "rubric": {
+        "1": "Controls must be designed from scratch and would not pass an audit today.",
+        "2": "Basic logging and access control; key controls are manual.",
+        "3": "Adequate controls with some manual evidence gathering.",
+        "4": "Strong native controls; audit evidence is mostly system-generated.",
+        "5": "Purpose-built for regulated close and reporting, with mature audit evidence."
+      },
+      "rules": {
+        "keep": { "method": { "type": "platformRating", "platform": "current", "rating": "controls" }, "adjustments": [] },
+        "replace": { "method": { "type": "platformRating", "platform": "target", "rating": "controls" }, "adjustments": [] },
+        "build": {
+          "method": { "type": "platformRating", "platform": "current", "rating": "controls" },
+          "adjustments": [
+            { "when": { "always": true }, "delta": -1, "reason": "Warehouse apps and agents need their own controls, evidence, and model-risk review" },
+            { "when": { "q": "own.engineering", "is": "dedicated_finance_data" }, "delta": 0.5, "reason": "A dedicated finance data team can run change management and testing" },
+            { "when": { "all": [ { "q": "profile.public", "is": "public_sox" }, { "q": "own.engineering", "notIn": ["dedicated_finance_data"] } ] }, "delta": -0.5, "reason": "SOX in scope without a dedicated team to own ITGCs for custom apps" }
+          ]
+        },
+        "hybrid": {
+          "method": { "type": "platformRating", "platform": "target", "rating": "controls" },
+          "adjustments": [
+            { "when": { "always": true }, "delta": -0.5, "reason": "The warehouse layer adds controls you must own" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "integration",
+      "name": "Integration and data",
+      "question": "How well does this option connect to your ERP, warehouse, and source systems?",
+      "description": "Native connectors, fit with your ERP, the effort to land actuals, and whether finance data in the warehouse can be reused.",
+      "rubric": {
+        "1": "Mostly manual loads; no reliable path for actuals.",
+        "2": "Custom integrations for most sources, with frequent breaks.",
+        "3": "Standard connectors for the main sources; some custom work.",
+        "4": "Native connectors for the ERP and the warehouse; low maintenance.",
+        "5": "Tight, native integration with the ERP and warehouse; actuals land automatically."
+      },
+      "rules": {
+        "keep": {
+          "method": { "type": "platformRating", "platform": "current", "rating": "integration" },
+          "adjustments": [
+            { "when": { "ref": "derived.currentErpAffinity", "is": true }, "delta": 1, "reason": "Current platform has native affinity with your ERP" },
+            { "when": { "q": "controls.sources", "gte": 10 }, "delta": -0.5, "reason": "Ten or more source systems" }
+          ]
+        },
+        "replace": {
+          "method": { "type": "platformRating", "platform": "target", "rating": "integration" },
+          "adjustments": [
+            { "when": { "ref": "derived.targetErpAffinity", "is": true }, "delta": 1, "reason": "Target platform has native affinity with your ERP" },
+            { "when": { "q": "controls.sources", "gte": 10 }, "delta": -0.5, "reason": "Ten or more source systems to re-integrate" }
+          ]
+        },
+        "build": {
+          "method": { "type": "lookup", "q": "own.warehouseFinance", "map": { "none": 1, "raw_landed": 2, "curated_actuals": 4, "finance_data_product": 5 } },
+          "adjustments": [
+            { "when": { "q": "own.warehouse", "is": "none" }, "delta": -1, "reason": "No data warehouse in place" }
+          ]
+        },
+        "hybrid": {
+          "method": { "type": "mean", "of": ["replace", "build"] },
+          "adjustments": []
+        }
+      }
+    },
+    {
+      "id": "roadmap",
+      "name": "Vendor roadmap and lock-in",
+      "question": "Will this option still be the right one in five years, and how hard is it to leave?",
+      "description": "Vendor investment and ownership stability, product direction, and how portable your models and data are. Warehouse builds keep logic and data in assets you control.",
+      "rubric": {
+        "1": "Product is in maintenance mode or end of life; leaving is very costly.",
+        "2": "Uncertain investment; proprietary model logic is hard to move.",
+        "3": "Steady investment; typical SaaS lock-in.",
+        "4": "Strong investment and direction; data is reasonably portable.",
+        "5": "Strong direction and low lock-in."
+      },
+      "rules": {
+        "keep": { "method": { "type": "platformRating", "platform": "current", "rating": "roadmap" }, "adjustments": [] },
+        "replace": { "method": { "type": "platformRating", "platform": "target", "rating": "roadmap" }, "adjustments": [] },
+        "build": {
+          "method": { "type": "fixed", "value": 4 },
+          "adjustments": [
+            { "when": { "q": "own.warehouse", "is": "none" }, "delta": -2, "reason": "No warehouse to build on, so a platform choice is still ahead" }
+          ]
+        },
+        "hybrid": {
+          "method": { "type": "mean", "of": ["replace", "build"] },
+          "adjustments": []
+        }
+      }
+    }
+  ]
+}
