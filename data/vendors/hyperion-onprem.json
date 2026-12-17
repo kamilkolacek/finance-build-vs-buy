@@ -1,0 +1,42 @@
+{
+  "id": "hyperion_onprem",
+  "name": "Oracle Hyperion (on-premises)",
+  "vendor": "Oracle",
+  "tier": "current_only",
+  "lastReviewed": "2026-12-17",
+  "summary": "On-premises Hyperion Planning, Financial Management (HFM), and related products. Offered as a current platform only, not as a replacement target. Check your support dates with Oracle.",
+  "facts": [],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 3,
+      "workforce_planning": 3,
+      "connected_xpa": 2,
+      "statutory_consolidation": 5,
+      "close_reporting": 4,
+      "ai_forecasting": 1,
+      "ai_narratives": 1,
+      "performance_scale": 3,
+      "data_latency": 2,
+      "self_service_reporting": 2,
+      "user_experience": 1,
+      "long_range_strategic": 3,
+      "allocation_profitability": 4
+    },
+    "controls": 4,
+    "integration": 2,
+    "roadmap": 1,
+    "talent": 2,
+    "implementationMonths": { "low": 6, "base": 10, "high": 16 },
+    "erpAffinity": ["oracle_ebs"],
+    "rationale": {
+      "controls": "Mature, audited consolidation controls, but infrastructure and patching are on you.",
+      "integration": "Batch integrations built over many years; brittle to change.",
+      "roadmap": "Oracle's investment is in EPM Cloud; on-premises releases are in sustaining mode.",
+      "talent": "Experienced administrators are retiring or moving to EPM Cloud."
+    }
+  },
+  "strengths": ["Proven statutory consolidation", "Deeply embedded processes and controls"],
+  "watchouts": ["Infrastructure, upgrade, and support risk", "No modern AI or warehouse-native capability"]
+}

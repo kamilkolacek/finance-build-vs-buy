@@ -1,0 +1,67 @@
+{
+  "id": "sac",
+  "name": "SAP Analytics Cloud",
+  "vendor": "SAP",
+  "tier": "light",
+  "lastReviewed": "2026-12-17",
+  "summary": "SAP's combined BI and planning service, now positioned within SAP Business Data Cloud. Suits SAP-centric companies that want planning close to S/4HANA data. Light profile from public sources only.",
+  "facts": [
+    {
+      "id": "sac.positioning",
+      "claim": "SAP positions SAP Analytics Cloud as part of SAP Business Data Cloud.",
+      "source": { "title": "SAP Analytics Cloud in SAP Business Data Cloud", "publisher": "SAP", "url": "https://www.sap.com/germany/products/data-cloud/cloud-analytics.html", "published": null },
+      "retrieved": "2026-12-17",
+      "verification": "headline",
+      "caveat": "Product page with no publication date."
+    },
+    {
+      "id": "sac.editions",
+      "claim": "SAP's pricing page compares business intelligence and planning capabilities as separate offerings.",
+      "source": { "title": "SAP Analytics Cloud pricing", "publisher": "SAP", "url": "https://www.sap.com/india/products/data-cloud/cloud-analytics/pricing.html", "published": null },
+      "retrieved": "2026-12-17",
+      "verification": "read",
+      "caveat": "Prices were not visible in the retrieved page; they vary by region and bundle."
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 3,
+      "workforce_planning": 3,
+      "connected_xpa": 3,
+      "statutory_consolidation": 2,
+      "close_reporting": 2,
+      "ai_forecasting": 3,
+      "ai_narratives": 3,
+      "performance_scale": 3,
+      "data_latency": 4,
+      "self_service_reporting": 4,
+      "user_experience": 3,
+      "long_range_strategic": 3,
+      "allocation_profitability": 3
+    },
+    "controls": 4,
+    "integration": 3,
+    "roadmap": 4,
+    "talent": 3,
+    "implementationMonths": { "low": 5, "base": 8, "high": 12 },
+    "erpAffinity": ["sap_s4", "sap_ecc"],
+    "rationale": {
+      "controls": "Enterprise security and audit features; complex workflows need design.",
+      "integration": "Live connections to SAP data are a key strength; non-SAP sources take more work. The ERP affinity adjustment adds credit for SAP shops.",
+      "roadmap": "Strategic for SAP and tied to its data cloud direction.",
+      "talent": "Many SAP consultants, fewer with deep SAC planning experience."
+    }
+  },
+  "strengths": [
+    "BI and planning in one tool",
+    "Close to SAP S/4HANA and SAP data",
+    "Included or discounted in some SAP bundles"
+  ],
+  "watchouts": [
+    "Planning depth trails dedicated EPM platforms for complex models",
+    "Statutory consolidation sits in SAP S/4HANA Group Reporting, not SAC",
+    "Less compelling outside the SAP ecosystem"
+  ]
+}

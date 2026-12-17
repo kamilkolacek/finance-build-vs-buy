@@ -1,0 +1,73 @@
+{
+  "id": "adaptive",
+  "name": "Workday Adaptive Planning",
+  "vendor": "Workday",
+  "tier": "in_depth",
+  "lastReviewed": "2026-12-17",
+  "summary": "A cloud planning platform known for ease of use and fast time to value in financial and workforce planning. Strongest for companies that run Workday HCM or Financials.",
+  "facts": [
+    {
+      "id": "adaptive.ownership",
+      "claim": "Workday completed its acquisition of Adaptive Insights on August 1, 2018. The product is now Workday Adaptive Planning.",
+      "source": { "title": "Workday Completes Acquisition of Adaptive Insights", "publisher": "Workday", "url": "https://newsroom.workday.com/2018-08-01-Workday-Completes-Acquisition-of-Adaptive-Insights", "published": "2018-08-01" },
+      "retrieved": "2026-12-17",
+      "verification": "headline"
+    },
+    {
+      "id": "adaptive.ai_agents_2025",
+      "claim": "Workday expanded Workday Illuminate with new AI agents for HR, finance, and industry in September 2025.",
+      "source": { "title": "Workday Illuminate Expands with New AI Agents for HR, Finance, and Industry", "publisher": "Workday", "url": "https://newsroom.workday.com/2025-09-16-Workday-Illuminate-TM-Expands-with-New-AI-Agents-for-HR,-Finance,-and-Industry", "published": "2025-09-16" },
+      "retrieved": "2026-12-17",
+      "verification": "headline"
+    },
+    {
+      "id": "adaptive.decision_intelligence",
+      "claim": "Workday introduced Adaptive Decision Intelligence in Adaptive Planning: natural-language questions, scenario modeling, Monte Carlo simulation, and committing decisions to the governed plan. It launched to early adopters, with broader availability expected later in 2026.",
+      "source": { "title": "Workday Introduces Adaptive Decision Intelligence, Bringing Planning Questions, Scenarios, and Decisions Into One AI Experience", "publisher": "Workday", "url": "https://en-hk.newsroom.workday.com/2026-05-27-Workday-Introduces-Adaptive-Decision-Intelligence,-Bringing-Planning-Questions,-Scenarios,-and-Decisions-Into-One-AI-Experience", "published": "2026-05-27" },
+      "retrieved": "2026-12-17",
+      "verification": "read",
+      "caveat": "Availability beyond early adopters was not confirmed as of retrieval."
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 3,
+      "workforce_planning": 4,
+      "connected_xpa": 3,
+      "statutory_consolidation": 2,
+      "close_reporting": 2,
+      "ai_forecasting": 3,
+      "ai_narratives": 3,
+      "performance_scale": 3,
+      "data_latency": 3,
+      "self_service_reporting": 4,
+      "user_experience": 4,
+      "long_range_strategic": 3,
+      "allocation_profitability": 3
+    },
+    "controls": 4,
+    "integration": 3,
+    "roadmap": 4,
+    "talent": 4,
+    "implementationMonths": { "low": 4, "base": 6, "high": 9 },
+    "erpAffinity": ["workday_fin"],
+    "rationale": {
+      "controls": "Mature audit trail, workflow, and role-based security backed by Workday's SOC reporting.",
+      "integration": "Good native fit with Workday; other ERPs and warehouses usually need integration tooling.",
+      "roadmap": "Steady investment from a large, public parent with an active AI roadmap.",
+      "talent": "Large admin and partner community; admins are relatively easy to hire and train."
+    }
+  },
+  "strengths": [
+    "Fast to implement and easy for budget owners to adopt",
+    "Strong workforce planning, especially with Workday HCM",
+    "Broad partner and admin talent pool"
+  ],
+  "watchouts": [
+    "Very large or highly dimensional models can hit performance limits",
+    "Statutory consolidation is limited compared with consolidation-first platforms",
+    "Complex operational (xP&A) models are less natural than on Anaplan or Pigment"
+  ]
+}
