@@ -1,0 +1,178 @@
+{
+  "$comment": "Synthetic, labeled pricing defaults per platform, in USD per year after typical enterprise discounts. They are estimates for comparison, not quotes, and not vendor list prices unless a sourced fact is cited. Replace them with your own quotes. 'plannersPerAdmin' sets the internal admin team a platform needs after go-live; 'sowHoursFactor' scales the base implementation hours in implementation.json.",
+  "version": "1.0.0",
+  "asOf": "2026-12-17",
+  "basis": "estimate",
+  "platforms": {
+    "adaptive": {
+      "plannerPerYear": {
+        "low": 1100,
+        "base": 1400,
+        "high": 1800
+      },
+      "viewerPerYear": {
+        "low": 150,
+        "base": 250,
+        "high": 350
+      },
+      "platformFeePerYear": {
+        "low": 25000,
+        "base": 40000,
+        "high": 60000
+      },
+      "minimumAnnual": 60000,
+      "sowHoursFactor": 0.8,
+      "plannersPerAdmin": 150,
+      "note": "Workday does not publish Adaptive Planning prices. Estimate for an enterprise subscription with planner and viewer seats."
+    },
+    "anaplan": {
+      "plannerPerYear": {
+        "low": 2000,
+        "base": 2500,
+        "high": 3200
+      },
+      "viewerPerYear": {
+        "low": 400,
+        "base": 600,
+        "high": 800
+      },
+      "platformFeePerYear": {
+        "low": 80000,
+        "base": 120000,
+        "high": 180000
+      },
+      "minimumAnnual": 150000,
+      "sowHoursFactor": 1.25,
+      "plannersPerAdmin": 90,
+      "note": "Anaplan does not publish prices. Platform fee stands in for workspace size and data hub capacity, which drive much of the cost."
+    },
+    "pigment": {
+      "plannerPerYear": {
+        "low": 1500,
+        "base": 2000,
+        "high": 2600
+      },
+      "viewerPerYear": {
+        "low": 250,
+        "base": 400,
+        "high": 550
+      },
+      "platformFeePerYear": {
+        "low": 40000,
+        "base": 60000,
+        "high": 90000
+      },
+      "minimumAnnual": 90000,
+      "sowHoursFactor": 0.85,
+      "plannersPerAdmin": 110,
+      "note": "Pigment does not publish prices. Estimate for an enterprise subscription."
+    },
+    "oracle_epm": {
+      "plannerPerYear": {
+        "low": 2000,
+        "base": 2400,
+        "high": 3000
+      },
+      "viewerPerYear": {
+        "low": 240,
+        "base": 360,
+        "high": 600
+      },
+      "platformFeePerYear": {
+        "low": 0,
+        "base": 0,
+        "high": 0
+      },
+      "minimumAnnual": 75000,
+      "sowHoursFactor": 1.2,
+      "plannersPerAdmin": 90,
+      "note": "Derived from the published Enterprise list price of $500 per named user per month, $6,000 a year (see data/vendors/oracle-epm.json, fact oracle_epm.pricing.list), with a 50-67% enterprise discount for planners. Viewers are named users too; the much lower viewer figure assumes volume pricing or a hosted-employee metric. Confirm with a quote."
+    },
+    "onestream": {
+      "plannerPerYear": {
+        "low": 2000,
+        "base": 2600,
+        "high": 3300
+      },
+      "viewerPerYear": {
+        "low": 300,
+        "base": 500,
+        "high": 700
+      },
+      "platformFeePerYear": {
+        "low": 80000,
+        "base": 110000,
+        "high": 150000
+      },
+      "minimumAnnual": 150000,
+      "sowHoursFactor": 1.3,
+      "plannersPerAdmin": 80,
+      "note": "OneStream does not publish prices. Estimate for a unified planning and consolidation subscription."
+    },
+    "sac": {
+      "plannerPerYear": {
+        "low": 1300,
+        "base": 1800,
+        "high": 2400
+      },
+      "viewerPerYear": {
+        "low": 300,
+        "base": 420,
+        "high": 540
+      },
+      "platformFeePerYear": {
+        "low": 0,
+        "base": 0,
+        "high": 0
+      },
+      "minimumAnnual": 30000,
+      "sowHoursFactor": 1.0,
+      "plannersPerAdmin": 120,
+      "note": "SAP lists SAC editions on its website but prices vary by region and bundle (including SAP Business Data Cloud). Estimate for planning and BI seats."
+    },
+    "hyperion_onprem": {
+      "plannerPerYear": {
+        "low": 500,
+        "base": 700,
+        "high": 900
+      },
+      "viewerPerYear": {
+        "low": 50,
+        "base": 100,
+        "high": 150
+      },
+      "platformFeePerYear": {
+        "low": 60000,
+        "base": 90000,
+        "high": 120000
+      },
+      "minimumAnnual": 0,
+      "sowHoursFactor": 1.2,
+      "plannersPerAdmin": 90,
+      "currentOnly": true,
+      "note": "Annual support on perpetual licenses plus hosting, infrastructure, and DBA time. Used only to estimate the current cost when you leave it blank."
+    },
+    "spreadsheets": {
+      "plannerPerYear": {
+        "low": 0,
+        "base": 0,
+        "high": 0
+      },
+      "viewerPerYear": {
+        "low": 0,
+        "base": 0,
+        "high": 0
+      },
+      "platformFeePerYear": {
+        "low": 5000,
+        "base": 10000,
+        "high": 20000
+      },
+      "minimumAnnual": 0,
+      "sowHoursFactor": 1.0,
+      "plannersPerAdmin": 60,
+      "currentOnly": true,
+      "note": "Point tools and add-ins. The real cost of spreadsheets shows up in admin and finance time."
+    }
+  }
+}

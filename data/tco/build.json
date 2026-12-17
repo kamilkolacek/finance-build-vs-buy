@@ -1,0 +1,105 @@
+{
+  "$comment": "Costs to build and run AI agents and apps on the data warehouse. Synthetic estimates grounded in typical data-engineering delivery; replace them with your own estimates. Build means apps and agents on governed warehouse data, not a planning engine.",
+  "version": "1.0.0",
+  "basis": "estimate",
+  "gapBuildHours": {
+    "scenario_modeling": 1400,
+    "workforce_planning": 1800,
+    "connected_xpa": 2000,
+    "statutory_consolidation": 4000,
+    "close_reporting": 1600,
+    "ai_forecasting": 900,
+    "ai_narratives": 600,
+    "performance_scale": 1200,
+    "data_latency": 700,
+    "self_service_reporting": 800,
+    "user_experience": 1000,
+    "long_range_strategic": 900,
+    "allocation_profitability": 1300
+  },
+  "foundationHoursByWarehouseFinance": {
+    "$comment": "Finance data modeling, security, CI/CD, and evaluation harness before the first app ships.",
+    "none": 1800,
+    "raw_landed": 1200,
+    "curated_actuals": 400,
+    "finance_data_product": 150
+  },
+  "noWarehouse": {
+    "setupOneTime": 120000,
+    "platformAnnual": 60000,
+    "note": "Standing up a warehouse only for finance. Usually a sign that Build around is premature."
+  },
+  "internalShareByEngineering": {
+    "$comment": "Share of build hours delivered by your own engineers; the rest goes to a partner at the partner rate.",
+    "none": 0,
+    "shared_bi": 0.2,
+    "dedicated_finance_data": 0.6
+  },
+  "engineerHoursPerYear": 1800,
+  "deliveryHoursPerMonth": 900,
+  "run": {
+    "warehouseComputeBase": {
+      "low": 24000,
+      "base": 36000,
+      "high": 60000,
+      "unit": "$ per year",
+      "note": "Incremental compute and storage for finance workloads."
+    },
+    "computePerPlanner": {
+      "low": 30,
+      "base": 60,
+      "high": 100,
+      "unit": "$ per planner per year"
+    },
+    "aiUsagePerPlanner": {
+      "low": 90,
+      "base": 180,
+      "high": 360,
+      "unit": "$ per planner per year",
+      "note": "Model API usage for agents and narratives."
+    },
+    "aiUsagePerViewer": {
+      "low": 6,
+      "base": 24,
+      "high": 48,
+      "unit": "$ per viewer per year"
+    },
+    "appHosting": {
+      "low": 12000,
+      "base": 18000,
+      "high": 30000,
+      "unit": "$ per year",
+      "note": "App hosting, observability, and evaluation tooling."
+    },
+    "maintenancePctOfBuild": {
+      "low": 15,
+      "base": 20,
+      "high": 30,
+      "unit": "% of build cost per year",
+      "note": "Fixes, dependency upgrades, prompt and model drift, and enhancements."
+    },
+    "securityReviewAnnual": {
+      "low": 15000,
+      "base": 25000,
+      "high": 40000,
+      "unit": "$ per year",
+      "note": "Security review, penetration testing, and model-risk review."
+    },
+    "soxItgcAnnual": {
+      "low": 20000,
+      "base": 30000,
+      "high": 45000,
+      "unit": "$ per year",
+      "note": "ITGC design and testing for custom finance apps when SOX applies."
+    },
+    "productOwnerFte": {
+      "low": 0.2,
+      "base": 0.3,
+      "high": 0.5,
+      "unit": "FTE",
+      "note": "Finance product owner time, valued at the internal finance rate."
+    }
+  },
+  "buildInternalFinanceFactor": 0.5,
+  "$comment_buildInternalFinanceFactor": "Internal finance hours per build hour, as a share of internalHoursPctOfSow. Engineers need finance subject-matter time, but less per hour than a platform SOW."
+}
