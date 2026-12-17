@@ -1,0 +1,22 @@
+{
+  "$comment": "How well each gap can be closed with AI agents and apps on a data warehouse (1-5), assuming curated finance data and a capable team. Practitioner judgment as of 2026-12, not a benchmark. A warehouse build is not a planning engine: write-back planning, consolidation, and close are scored low on purpose.",
+  "version": "1.0.0",
+  "assessedOn": "2026-12-17",
+  "basis": "judgment",
+  "noWarehousePenalty": 1,
+  "gaps": {
+    "scenario_modeling": { "score": 3, "note": "Read-only what-if apps and simulation notebooks work well; governed write-back into the plan is harder." },
+    "workforce_planning": { "score": 2, "note": "Position-level write-back, approvals, and HR data security are costly to build and own." },
+    "connected_xpa": { "score": 3, "note": "Joining sales, supply, and finance data in the warehouse is natural; collaborative plan entry is not." },
+    "statutory_consolidation": { "score": 1, "note": "Eliminations, ownership, currency translation, and audit evidence belong in a purpose-built tool." },
+    "close_reporting": { "score": 2, "note": "Close dashboards and reconciliation helpers are feasible; a controlled close process is not." },
+    "ai_forecasting": { "score": 5, "note": "Statistical and ML forecasts on warehouse data are a strong build fit; push results to the platform as a version." },
+    "ai_narratives": { "score": 5, "note": "Variance commentary and flux agents over governed data are a strong build fit when outputs are reviewed." },
+    "performance_scale": { "score": 3, "note": "Offloads heavy calculations and large dimensions to the warehouse; does not fix a slow planning model." },
+    "data_latency": { "score": 5, "note": "Fresh actuals and operational drivers already live in the warehouse." },
+    "self_service_reporting": { "score": 4, "note": "BI and semantic layers on the warehouse are mature; board-ready formatting needs care." },
+    "user_experience": { "score": 3, "note": "Purpose-built apps can be simpler than the platform UI for specific users; each app adds upkeep." },
+    "long_range_strategic": { "score": 3, "note": "Top-down driver models are feasible as apps; linking them to the operating plan takes work." },
+    "allocation_profitability": { "score": 3, "note": "Allocation SQL at scale is feasible; rule governance and traceability must be built." }
+  }
+}
