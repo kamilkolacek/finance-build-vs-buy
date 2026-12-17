@@ -1,0 +1,33 @@
+{
+  "$comment": "Global TCO defaults. Every value is a labeled default: 'practitioner' values come from docs/scoring.md and implementation experience; 'estimate' values are synthetic but grounded in typical market ranges. low/base/high are cost cases (low = cheaper). Users can replace any of them.",
+  "version": "1.0.0",
+  "horizonMonths": 60,
+  "discountRatePct": 8,
+  "params": {
+    "renewalUpliftPct":        { "low": 3,     "base": 5,     "high": 7,     "unit": "% per year", "basis": "estimate", "note": "Annual price increase at renewal. Enterprise SaaS caps commonly fall between 3% and 7%." },
+    "salaryInflationPct":      { "low": 2,     "base": 3,     "high": 4,     "unit": "% per year", "basis": "estimate", "note": "Applied to internal labor lines." },
+    "internalHoursPctOfSow":   { "low": 50,    "base": 100,   "high": 150,   "unit": "% of SOW hours", "basis": "practitioner", "note": "Internal finance hours per partner SOW hour (docs/scoring.md)." },
+    "reportGrowthPct":         { "low": 25,    "base": 50,    "high": 100,   "unit": "% over inventory", "basis": "practitioner", "note": "Reports found beyond the initial inventory (docs/scoring.md)." },
+    "parallelMonths":          { "low": 1,     "base": 2,     "high": 4,     "unit": "months", "basis": "practitioner", "note": "Months running both platforms (docs/scoring.md)." },
+    "hoursPerReport":          { "low": 10,    "base": 16,    "high": 24,    "unit": "hours", "basis": "estimate", "note": "Partner hours to rebuild and test one report or board package." },
+    "historyHoursPerEntityYear": { "low": 3,   "base": 6,     "high": 10,    "unit": "hours", "basis": "estimate", "note": "Hours to load and tie out one entity for one year of history, including restated hierarchies and prior forecasts." },
+    "selectionMonths":         { "low": 2,     "base": 3,     "high": 4,     "unit": "months", "basis": "estimate", "note": "Vendor selection and contracting before the implementation starts." },
+    "newSubscriptionYear1Pct": { "low": 50,    "base": 70,    "high": 100,   "unit": "% of full fee", "basis": "estimate", "note": "Year-one ramp on a new subscription while the platform is implemented. Vendors often agree to a ramp; some do not." },
+    "pmOverheadPct":           { "low": 10,    "base": 15,    "high": 20,    "unit": "% of SOW hours", "basis": "estimate", "note": "Project management, design authority, and testing overhead on implementation hours." },
+    "contingencyBasePct":      { "low": 5,     "base": 10,    "high": 15,    "unit": "% of one-time costs", "basis": "estimate", "note": "Base contingency on one-time costs. Readiness gaps add to it." },
+    "plannerTrainingHours":    { "low": 4,     "base": 8,     "high": 12,    "unit": "hours per planner", "basis": "estimate", "note": "Training and first-cycle support time per planner on a new platform, valued at the internal rate." },
+    "builderCertificationCost":{ "low": 4000,  "base": 6500,  "high": 9000,  "unit": "$ per builder", "basis": "estimate", "note": "Courses, certification, and ramp-up time for each model builder on a new platform." },
+    "dataArchiveCost":         { "low": 15000, "base": 30000, "high": 60000, "unit": "$ one-time", "basis": "estimate", "note": "Extracting and archiving data and audit evidence from the platform being retired." },
+    "replacePartnerSupport":   { "low": 40000, "base": 60000, "high": 90000, "unit": "$ per year", "basis": "estimate", "note": "Post-go-live partner support retainer on a new platform." },
+    "keepGapHours":            { "low": 150,   "base": 250,   "high": 400,   "unit": "hours per gap", "basis": "estimate", "note": "Partner hours to close one named gap on the current platform." },
+    "keepModuleUpliftPctPerGap": { "low": 4,   "base": 7,     "high": 10,    "unit": "% of subscription per gap", "basis": "estimate", "note": "Extra modules or capacity to close a gap on the current platform. Capped at keepModuleUpliftCapPct." },
+    "keepModuleUpliftCapPct":  { "low": 20,    "base": 25,    "high": 30,    "unit": "% of subscription", "basis": "estimate", "note": "Cap on module uplift for Keep and extend." }
+  },
+  "keepReworkPctOfFullSow": {
+    "$comment": "Share of a full re-implementation SOW needed to tune up or rebuild the current model, by how well it was optimized.",
+    "optimized": 0.1,
+    "partially": 0.3,
+    "never": 0.6,
+    "basis": "practitioner"
+  }
+}
