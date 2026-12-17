@@ -1,0 +1,54 @@
+{
+  "$comment": "Synthetic sample companies for trying the tool. The companies are fictional; the numbers are realistic composites based on practitioner experience, not data from any real company. Unlisted answers use the question defaults.",
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "id": "calder_industrial",
+      "name": "Calder Industrial Group (synthetic)",
+      "story": "A $3.2B public manufacturer on Adaptive Planning for six years. Budget and forecast work, but sales and supply plans live in spreadsheets, and analysts spend days on variance commentary. Snowflake holds raw SAP data.",
+      "answers": {
+        "profile.revenue": "1b_5b", "profile.industry": "manufacturing", "profile.public": "public_sox",
+        "profile.entities": 42, "profile.planners": 220, "profile.viewers": 450, "profile.erp": "sap_s4",
+        "current.vendor": "adaptive", "current.annualCost": 340000, "current.renewalMonths": 16, "current.contract": "renewable",
+        "current.optimized": "partially", "current.processes": ["budget", "forecast", "workforce", "capex", "mgmt_reporting"],
+        "current.adminFte": 2, "current.partnerSpend": 95000, "current.reports": 70, "current.historyYears": 3,
+        "gaps.selected": ["connected_xpa", "ai_narratives", "data_latency", "scenario_modeling"], "gaps.critical": "two_three",
+        "own.admin": "yes_protected", "own.sponsor": "yes", "own.hierarchy": "partial", "own.glTie": "yes",
+        "own.modelBuilders": 2, "own.engineering": "shared_bi", "own.warehouse": "snowflake", "own.warehouseFinance": "raw_landed",
+        "timing.events": [], "controls.statConsolInTool": "no", "controls.sources": 7
+      }
+    },
+    {
+      "id": "brightline_software",
+      "name": "Brightline Software (synthetic)",
+      "story": "A $900M pre-IPO SaaS company on Anaplan. A dedicated finance data team runs a governed finance data product on Databricks. The gaps are AI forecasting, commentary, and self-service reporting.",
+      "answers": {
+        "profile.revenue": "500m_1b", "profile.industry": "software_tech", "profile.public": "pre_ipo",
+        "profile.entities": 14, "profile.planners": 90, "profile.viewers": 250, "profile.erp": "netsuite",
+        "current.vendor": "anaplan", "current.annualCost": 410000, "current.renewalMonths": 9, "current.contract": "renewable",
+        "current.optimized": "optimized", "current.processes": ["budget", "forecast", "workforce", "revenue_sales", "mgmt_reporting", "long_range"],
+        "current.adminFte": 3, "current.partnerSpend": 60000, "current.reports": 45, "current.historyYears": 3,
+        "gaps.selected": ["ai_forecasting", "ai_narratives", "self_service_reporting"], "gaps.critical": "two_three",
+        "own.admin": "yes_protected", "own.sponsor": "yes", "own.hierarchy": "yes", "own.glTie": "yes",
+        "own.modelBuilders": 3, "own.engineering": "dedicated_finance_data", "own.warehouse": "databricks", "own.warehouseFinance": "finance_data_product",
+        "timing.events": [], "controls.statConsolInTool": "no", "controls.sources": 9
+      }
+    },
+    {
+      "id": "meridale_health",
+      "name": "Meridale Health Systems (synthetic)",
+      "story": "A $12B public healthcare group on on-premises Hyperion Planning and HFM. The hardware and version are near end of support, consolidation must stay in the platform, and an acquisition closes next quarter.",
+      "answers": {
+        "profile.revenue": "5b_20b", "profile.industry": "healthcare_life_sciences", "profile.public": "public_sox",
+        "profile.entities": 180, "profile.planners": 480, "profile.viewers": 1200, "profile.erp": "oracle_ebs",
+        "current.vendor": "hyperion_onprem", "current.annualCost": 520000, "current.renewalMonths": 20, "current.contract": "vendor_ending_support",
+        "current.optimized": "optimized", "current.processes": ["budget", "forecast", "workforce", "capex", "consolidation", "mgmt_reporting", "allocations"],
+        "current.adminFte": 5, "current.partnerSpend": 240000, "current.reports": 220, "current.historyYears": 5,
+        "gaps.selected": ["user_experience", "scenario_modeling", "data_latency", "ai_forecasting"], "gaps.critical": "four_plus",
+        "own.admin": "yes_protected", "own.sponsor": "yes", "own.hierarchy": "yes", "own.glTie": "minor",
+        "own.modelBuilders": 4, "own.engineering": "shared_bi", "own.warehouse": "fabric", "own.warehouseFinance": "curated_actuals",
+        "timing.events": ["acquisition"], "controls.statConsolInTool": "yes", "controls.sources": 14
+      }
+    }
+  ]
+}
