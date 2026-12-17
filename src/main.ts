@@ -23,7 +23,13 @@ function load(): State {
   return { answers: defaultAnswers(), weights: { ...defaultWeights }, step: 'intake', tcoCase: 'base', tcoOption: null };
 }
 const state = load();
-const save = () => localStorage.setItem(STORE, JSON.stringify({ answers: state.answers, weights: state.weights, step: state.step }));
+const save = () => {
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ answers: state.answers, weights: state.weights, step: state.step }));
+  } catch { /* storage unavailable: keep working in memory */ }
+};
+// In a sandboxed frame (an embedded preview), downloads and printing are blocked; offer Copy instead.
+const embedded = (() => { try { return window.self !== window.top; } catch { return true; } })();
 
 let result: Recommendation = recommend(state.answers, state.weights);
 const recompute = () => { result = recommend(state.answers, state.weights); save(); renderSummary(); };
@@ -230,9 +236,11 @@ function renderMemo(): string {
   const md = buildMemo(result);
   return `
     <div class="toolbar">
-      <button class="btn primary" id="dl-md">Download Markdown</button>
+      <button class="btn primary" id="copy-md">Copy as Markdown</button>
+      ${embedded ? '' : `<button class="btn" id="dl-md">Download Markdown</button>
       <button class="btn" id="dl-html">Download HTML</button>
-      <button class="btn" id="print">Print or save as PDF</button>
+      <button class="btn" id="print">Print or save as PDF</button>`}
+      <span class="small muted" id="copy-status" aria-live="polite"></span>
     </div>
     <section class="card memo">${markdownToHtml(md)}</section>`;
 }
@@ -247,6 +255,15 @@ function download(name: string, type: string, body: string) {
 function bindMemo() {
   const md = buildMemo(result);
   const stamp = new Date().toISOString().slice(0, 10);
+  $('#copy-md').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(md);
+      $('#copy-status').textContent = 'Copied.';
+    } catch {
+      $('#copy-status').textContent = 'Copy was blocked by the browser.';
+    }
+  });
+  if (embedded) return;
   $('#dl-md').addEventListener('click', () => download(`epm-decision-memo-${stamp}.md`, 'text/markdown', md));
   $('#dl-html').addEventListener('click', () =>
     download(`epm-decision-memo-${stamp}.html`, 'text/html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EPM decision memo</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#1d2433;line-height:1.45}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #dde1e8;padding:6px 8px;text-align:left}td.num,th.num{text-align:right}h2{border-bottom:1px solid #dde1e8;padding-bottom:4px}blockquote{margin:0;padding:8px 14px;border-left:3px solid #a15c00;background:#fdf6ea}</style></head><body>${markdownToHtml(md)}</body></html>`),
