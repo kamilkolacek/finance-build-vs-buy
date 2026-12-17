@@ -1,0 +1,42 @@
+{
+  "id": "spreadsheets",
+  "name": "Spreadsheets and point tools",
+  "vendor": "Various",
+  "tier": "current_only",
+  "lastReviewed": "2026-12-17",
+  "summary": "Planning in spreadsheets, sometimes with add-ins or small point tools. Offered as a current state only.",
+  "facts": [],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 2,
+      "workforce_planning": 2,
+      "connected_xpa": 1,
+      "statutory_consolidation": 1,
+      "close_reporting": 1,
+      "ai_forecasting": 1,
+      "ai_narratives": 2,
+      "performance_scale": 1,
+      "data_latency": 1,
+      "self_service_reporting": 2,
+      "user_experience": 3,
+      "long_range_strategic": 2,
+      "allocation_profitability": 2
+    },
+    "controls": 1,
+    "integration": 1,
+    "roadmap": 3,
+    "talent": 5,
+    "implementationMonths": { "low": 1, "base": 2, "high": 3 },
+    "erpAffinity": [],
+    "rationale": {
+      "controls": "Version control, access, and audit trails are manual.",
+      "integration": "Copy and paste or manual exports.",
+      "roadmap": "No vendor lock-in, but no product direction either.",
+      "talent": "Everyone in finance knows spreadsheets."
+    }
+  },
+  "strengths": ["Flexible and familiar", "No license cost"],
+  "watchouts": ["Weak controls and version risk", "Does not scale with entities, users, or data volume"]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "pigment",
+  "name": "Pigment",
+  "vendor": "Pigment",
+  "tier": "in_depth",
+  "lastReviewed": "2026-12-17",
+  "summary": "A newer business planning platform with a modern interface, fast scenario modeling, and native warehouse connectors. Suits companies that want flexible planning with a lighter model-building burden.",
+  "facts": [
+    {
+      "id": "pigment.funding_2026",
+      "claim": "Pigment raised a $250 million Series E at a $2.3 billion valuation, led by the Scaleup Europe Fund managed by EQT. The company is based in Paris.",
+      "source": { "title": "Pigment Raises $250M Series E at $2.3B Valuation to Accelerate Autonomous Planning", "publisher": "Unite.AI", "url": "https://www.unite.ai/pigment-raises-250m-series-e-at-2-3b-valuation-to-accelerate-autonomous-planning/", "published": "2026-10-21" },
+      "retrieved": "2026-12-17",
+      "verification": "read",
+      "caveat": "Secondary source; figures are company-reported."
+    },
+    {
+      "id": "pigment.arr",
+      "claim": "Pigment reported passing $100 million in annual recurring revenue in 2026, roughly doubling year over year.",
+      "source": { "title": "Pigment Raises $250M Series E at $2.3B Valuation to Accelerate Autonomous Planning", "publisher": "Unite.AI", "url": "https://www.unite.ai/pigment-raises-250m-series-e-at-2-3b-valuation-to-accelerate-autonomous-planning/", "published": "2026-10-21" },
+      "retrieved": "2026-12-17",
+      "verification": "read",
+      "caveat": "Company-reported; not audited."
+    },
+    {
+      "id": "pigment.warehouse_connectors",
+      "claim": "Pigment documents native connections to Snowflake and Databricks.",
+      "source": { "title": "Connect Pigment with Snowflake", "publisher": "Pigment Knowledge Base", "url": "https://kb.pigment.com/docs/connect-snowflake", "published": null },
+      "retrieved": "2026-12-17",
+      "verification": "headline",
+      "caveat": "Living documentation page with no publication date. See also https://kb.pigment.com/docs/connect-pigment-with-databricks."
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 5,
+      "workforce_planning": 4,
+      "connected_xpa": 4,
+      "statutory_consolidation": 1,
+      "close_reporting": 1,
+      "ai_forecasting": 4,
+      "ai_narratives": 4,
+      "performance_scale": 4,
+      "data_latency": 4,
+      "self_service_reporting": 4,
+      "user_experience": 5,
+      "long_range_strategic": 4,
+      "allocation_profitability": 4
+    },
+    "controls": 3,
+    "integration": 4,
+    "roadmap": 4,
+    "talent": 2,
+    "implementationMonths": { "low": 3, "base": 5, "high": 8 },
+    "erpAffinity": [],
+    "rationale": {
+      "controls": "Solid audit trail and permissions; fewer years of large SOX deployments than the incumbents.",
+      "integration": "Native warehouse connectors make it a good fit where finance data already lives in Snowflake or Databricks.",
+      "roadmap": "Well funded and growing fast, with heavy AI investment; younger company than the incumbents.",
+      "talent": "Smaller pool of experienced admins and partners, though the platform is easier to learn."
+    }
+  },
+  "strengths": [
+    "Modern interface that budget owners adopt quickly",
+    "Fast scenario modeling and flexible multi-dimensional design",
+    "Native warehouse connectors"
+  ],
+  "watchouts": [
+    "No statutory consolidation; pair with a consolidation tool if needed",
+    "Smaller talent and partner pool than Anaplan or Adaptive",
+    "Shorter track record in very large, highly regulated deployments"
+  ]
+}
