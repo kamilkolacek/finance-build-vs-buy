@@ -5,8 +5,9 @@
 A free, private decision tool for enterprise finance leaders. Answer a guided
 set of questions and get a recommendation, a 5-year TCO, and a CFO-ready memo.
 
-> **Status: in development.** The design is underway and there is no working
-> release yet. Everything below describes what v1 is planned to do.
+> **Status: in development.** A first working version runs locally. Its data
+> is synthetic but realistic and clearly labeled; vendor facts are sourced and
+> dated. Expect weights and defaults to change as the tool is tested.
 
 ## Why this exists
 
@@ -71,6 +72,28 @@ Close and accounting tools, dashboards, and ERP may follow.
 Optional Claude skills are planned for vendor research, counterarguments, and
 tailored memos. The web tool will work without them. If you use them, the
 information you provide is processed by Claude.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173 and try one of the synthetic sample companies.
+`npm run build` produces a static site in `dist/` that can be hosted anywhere.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`data/`](data) | Scoring model, intake questions, TCO defaults, and vendor profiles, all as JSON ([data model](docs/data-model.md)) |
+| [`docs/`](docs) | Scoring design and data model |
+| [`src/engine/`](src/engine) | Readiness, gates, scoring, TCO, and memo logic |
+| [`src/main.ts`](src/main.ts) | The in-browser app |
+| [`tests/`](tests) | Data integrity and engine tests |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to suggest changes.
 
 ## Disclaimer
 

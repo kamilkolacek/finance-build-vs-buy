@@ -1,0 +1,48 @@
+{
+  "$comment": "The four options the tool compares. Each maps to one README verdict.",
+  "version": "1.0.0",
+  "options": [
+    {
+      "id": "keep",
+      "verdict": "Keep and extend",
+      "summary": "Get more from the platform you already own: rebuild or tune the model, add modules, and close the named gaps on the current platform.",
+      "usesCurrentPlatform": true,
+      "usesTargetPlatform": false,
+      "buildsOnWarehouse": false
+    },
+    {
+      "id": "replace",
+      "verdict": "Replace",
+      "summary": "Move planning to a different EPM platform. The tool evaluates every profiled vendor as a candidate and carries the strongest one forward.",
+      "usesCurrentPlatform": false,
+      "usesTargetPlatform": true,
+      "buildsOnWarehouse": false
+    },
+    {
+      "id": "build",
+      "verdict": "Build around",
+      "summary": "Keep the current platform at its current scope and meet the named gaps with AI agents and apps on your data warehouse. Not a planning engine from scratch.",
+      "usesCurrentPlatform": true,
+      "usesTargetPlatform": false,
+      "buildsOnWarehouse": true
+    },
+    {
+      "id": "hybrid",
+      "verdict": "Hybrid",
+      "summary": "Buy a new core platform for the planning engine, and build the AI and app layer on the warehouse for the gaps the core does not cover well.",
+      "usesCurrentPlatform": false,
+      "usesTargetPlatform": true,
+      "buildsOnWarehouse": true
+    }
+  ],
+  "timing": [
+    { "id": "go_now", "label": "Go now", "meaning": "Ready to proceed." },
+    { "id": "fix_first", "label": "Fix first", "meaning": "Proceed after the named prerequisites are met." },
+    { "id": "defer", "label": "Defer", "meaning": "Revisit at a better time." }
+  ],
+  "confidence": [
+    { "id": "high", "label": "High", "rule": "Winner leads the runner-up by at least 8 points (out of 100) and no readiness check is partial or failed." },
+    { "id": "medium", "label": "Medium", "rule": "Lead of 4 to 8 points, or a high-margin result lowered one level by readiness or TCO sensitivity." },
+    { "id": "low", "label": "Low", "rule": "Lead under 4 points, or lowered by readiness or TCO sensitivity." }
+  ]
+}

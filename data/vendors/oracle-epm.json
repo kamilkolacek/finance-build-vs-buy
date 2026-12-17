@@ -1,0 +1,67 @@
+{
+  "id": "oracle_epm",
+  "name": "Oracle EPM Cloud",
+  "vendor": "Oracle",
+  "tier": "light",
+  "lastReviewed": "2026-12-17",
+  "summary": "A broad EPM suite covering planning, financial consolidation and close, account reconciliation, profitability, and tax reporting. Suits large, regulated enterprises, especially on Oracle ERP or moving from on-premises Hyperion. Light profile from public sources only.",
+  "facts": [
+    {
+      "id": "oracle_epm.pricing.list",
+      "claim": "EPM Cloud Enterprise was listed at $500 per named user per month (minimum 25 users), covering all business processes. Standard was $250 per named user per month (minimum 10 users) for one business process.",
+      "source": { "title": "Oracle EPM Cloud options and pricing: what you need to know", "publisher": "Version 1", "url": "https://www.version1.com/blog/oracle-epm-cloud-options-pricing-what-you-need-to-know/", "published": "2023-06-03" },
+      "retrieved": "2026-12-17",
+      "verification": "read",
+      "caveat": "Secondary source from 2023; check Oracle's current Fusion Cloud global price list. Enterprise deals are usually discounted."
+    },
+    {
+      "id": "oracle_epm.fccs",
+      "claim": "Oracle offers Financial Consolidation and Close as a business process within EPM Cloud.",
+      "source": { "title": "Financial Consolidation and Close Overview", "publisher": "Oracle Help Center", "url": "https://docs.oracle.com/en/cloud/saas/financial-consolidation-cloud/agfcc/overview.html", "published": null },
+      "retrieved": "2026-12-17",
+      "verification": "headline",
+      "caveat": "Living documentation page with no publication date."
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 4,
+      "workforce_planning": 4,
+      "connected_xpa": 3,
+      "statutory_consolidation": 5,
+      "close_reporting": 5,
+      "ai_forecasting": 3,
+      "ai_narratives": 3,
+      "performance_scale": 4,
+      "data_latency": 3,
+      "self_service_reporting": 3,
+      "user_experience": 2,
+      "long_range_strategic": 4,
+      "allocation_profitability": 5
+    },
+    "controls": 5,
+    "integration": 3,
+    "roadmap": 4,
+    "talent": 4,
+    "implementationMonths": { "low": 6, "base": 10, "high": 16 },
+    "erpAffinity": ["oracle_fusion", "oracle_ebs", "netsuite"],
+    "rationale": {
+      "controls": "Purpose-built for regulated consolidation and close, with mature audit evidence.",
+      "integration": "Strong with Oracle ERP; non-Oracle sources and warehouses take more integration work.",
+      "roadmap": "Large, steady investment and a clear path for Hyperion customers.",
+      "talent": "Deep pool of Hyperion and EPM Cloud consultants."
+    }
+  },
+  "strengths": [
+    "Planning, consolidation, close, and reconciliation in one suite",
+    "Strong controls for large, regulated enterprises",
+    "Natural successor for on-premises Hyperion"
+  ],
+  "watchouts": [
+    "Interface is less approachable for occasional budget owners",
+    "Long implementations when several business processes go live",
+    "Every user is a named user under the published metric, so viewer-heavy deployments cost more"
+  ]
+}

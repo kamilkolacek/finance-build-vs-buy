@@ -1,0 +1,19 @@
+{
+  "$comment": "The catalog of gaps a user can name. Each gap feeds the 'Fit to the named gaps' criterion, the vendor capability ratings (data/vendors/*.json, assessment.capabilities), buildability (data/scoring/buildability.json), and the TCO scope (processes it adds, build hours it needs).",
+  "version": "1.0.0",
+  "gaps": [
+    { "id": "scenario_modeling", "label": "Fast scenario and driver-based modeling", "example": "Finance can't model a price, volume, or FX scenario in under a day.", "addsProcess": null },
+    { "id": "workforce_planning", "label": "Workforce and headcount planning depth", "example": "Position-level planning, merit cycles, and benefits run in spreadsheets.", "addsProcess": "workforce" },
+    { "id": "connected_xpa", "label": "Connected planning with sales, supply, and operations", "example": "Sales capacity and supply plans don't flow into the P&L forecast.", "addsProcess": "revenue_sales" },
+    { "id": "statutory_consolidation", "label": "Statutory consolidation", "example": "Eliminations, minority interest, and currency translation are done offline.", "addsProcess": "consolidation" },
+    { "id": "close_reporting", "label": "Financial close and external reporting", "example": "Close task tracking and reporting packages are manual.", "addsProcess": "consolidation" },
+    { "id": "ai_forecasting", "label": "AI and statistical forecasting", "example": "No baseline forecast to challenge bottom-up submissions.", "addsProcess": null },
+    { "id": "ai_narratives", "label": "AI variance commentary and narratives", "example": "Analysts spend days each month writing flux and variance commentary.", "addsProcess": null },
+    { "id": "performance_scale", "label": "Performance at scale", "example": "Calculations take minutes, or the model hits size limits at SKU or customer level.", "addsProcess": null },
+    { "id": "data_latency", "label": "Fresh actuals and operational data", "example": "Actuals arrive days after close; operational drivers are loaded by hand.", "addsProcess": null },
+    { "id": "self_service_reporting", "label": "Self-service reporting and board packages", "example": "Every new report needs an admin; board decks are rebuilt in slides.", "addsProcess": "mgmt_reporting" },
+    { "id": "user_experience", "label": "User experience and adoption", "example": "Budget owners avoid the tool and send spreadsheets instead.", "addsProcess": null },
+    { "id": "long_range_strategic", "label": "Long-range and strategic planning", "example": "The 3–5 year plan lives in a separate workbook with no link to the operating plan.", "addsProcess": "long_range" },
+    { "id": "allocation_profitability", "label": "Allocations and profitability", "example": "Cost allocations and product or customer profitability run outside the platform.", "addsProcess": "allocations" }
+  ]
+}

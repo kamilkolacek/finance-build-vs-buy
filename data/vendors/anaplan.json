@@ -1,0 +1,65 @@
+{
+  "id": "anaplan",
+  "name": "Anaplan",
+  "vendor": "Anaplan (Thoma Bravo)",
+  "tier": "in_depth",
+  "lastReviewed": "2026-12-17",
+  "summary": "A highly flexible connected-planning platform used across finance, sales, supply chain, and workforce. Suits large enterprises with complex, multi-dimensional models and a dedicated model-building team.",
+  "facts": [
+    {
+      "id": "anaplan.ownership",
+      "claim": "Thoma Bravo completed its acquisition of Anaplan in an all-cash deal valued at about $10.4 billion, or $63.75 per share.",
+      "source": { "title": "Thoma Bravo Completes Acquisition of Anaplan", "publisher": "Thoma Bravo", "url": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-anaplan", "published": "2022-06-22" },
+      "retrieved": "2026-12-17",
+      "verification": "read"
+    },
+    {
+      "id": "anaplan.polaris",
+      "claim": "Anaplan introduced Polaris, a next-generation calculation engine for large, sparse models, in November 2021.",
+      "source": { "title": "Introducing next-generation Anaplan Polaris calculation engine", "publisher": "Anaplan", "url": "https://anaplan.com/blog/introducing-next-generation-anaplan-polaris-calculation-engine", "published": "2021-11-09" },
+      "retrieved": "2026-12-17",
+      "verification": "headline"
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 5,
+      "workforce_planning": 4,
+      "connected_xpa": 5,
+      "statutory_consolidation": 2,
+      "close_reporting": 2,
+      "ai_forecasting": 4,
+      "ai_narratives": 3,
+      "performance_scale": 4,
+      "data_latency": 3,
+      "self_service_reporting": 3,
+      "user_experience": 3,
+      "long_range_strategic": 4,
+      "allocation_profitability": 4
+    },
+    "controls": 4,
+    "integration": 3,
+    "roadmap": 3,
+    "talent": 4,
+    "implementationMonths": { "low": 6, "base": 9, "high": 14 },
+    "erpAffinity": [],
+    "rationale": {
+      "controls": "Strong security, audit logs, and application lifecycle management; workflow and approvals need design.",
+      "integration": "Capable data hub and connectors, but integrations are typically built and maintained by the customer or partner.",
+      "roadmap": "Continued investment under private-equity ownership; pricing and packaging changes are a common renewal topic.",
+      "talent": "Large certified model-builder community, though experienced builders are in demand and expensive."
+    }
+  },
+  "strengths": [
+    "Best-in-class flexibility for connected planning across functions",
+    "Handles large, complex models, especially with Polaris",
+    "Large ecosystem of partners and certified builders"
+  ],
+  "watchouts": [
+    "Model-building skill is a real dependency; poorly designed models degrade quickly",
+    "Typically one of the most expensive options to license and run",
+    "Statutory consolidation is not a core strength"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$comment": "Vendor profile template. Copy to <id>.json. 'facts' are sourced claims: each needs a source URL, the source's publication date, the date it was retrieved, and how it was verified ('read' = the page was read; 'headline' = supported by the source's title or headline only). 'assessment' is practitioner judgment that drives scoring; it is labeled as judgment and is not a sourced fact. Never put a number in 'facts' without a source.",
+  "id": "vendor_id",
+  "name": "Product name",
+  "vendor": "Company name",
+  "tier": "in_depth | light | current_only",
+  "lastReviewed": "YYYY-MM-DD",
+  "summary": "One or two neutral sentences on what the product is and who it suits.",
+  "facts": [
+    {
+      "id": "vendor_id.topic",
+      "claim": "A single, checkable statement.",
+      "source": { "title": "Source title", "publisher": "Publisher", "url": "https://...", "published": "YYYY-MM-DD" },
+      "retrieved": "YYYY-MM-DD",
+      "verification": "read | headline",
+      "caveat": "Optional: secondary source, company-reported, or may be out of date."
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "YYYY-MM-DD",
+    "capabilities": {
+      "scenario_modeling": 3,
+      "workforce_planning": 3,
+      "connected_xpa": 3,
+      "statutory_consolidation": 3,
+      "close_reporting": 3,
+      "ai_forecasting": 3,
+      "ai_narratives": 3,
+      "performance_scale": 3,
+      "data_latency": 3,
+      "self_service_reporting": 3,
+      "user_experience": 3,
+      "long_range_strategic": 3,
+      "allocation_profitability": 3
+    },
+    "controls": 3,
+    "integration": 3,
+    "roadmap": 3,
+    "talent": 3,
+    "implementationMonths": { "low": 4, "base": 6, "high": 9 },
+    "erpAffinity": [],
+    "rationale": {
+      "controls": "Why this rating.",
+      "integration": "Why this rating.",
+      "roadmap": "Why this rating.",
+      "talent": "Why this rating."
+    }
+  },
+  "strengths": ["..."],
+  "watchouts": ["..."]
+}

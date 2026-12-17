@@ -1,0 +1,23 @@
+{
+  "$comment": "Base partner hours to implement a planning platform, before the vendor's sowHoursFactor and the PM overhead. Synthetic estimates grounded in typical enterprise SOWs; replace them with your partner's estimate.",
+  "version": "1.0.0",
+  "basis": "estimate",
+  "foundationHours": 250,
+  "processHours": {
+    "budget": 700,
+    "forecast": 400,
+    "workforce": 600,
+    "capex": 300,
+    "revenue_sales": 650,
+    "supply_ops": 800,
+    "consolidation": 1600,
+    "mgmt_reporting": 450,
+    "long_range": 350,
+    "allocations": 550
+  },
+  "integrationHoursPerSource": 90,
+  "hoursPerEntity": 5,
+  "entityHoursCap": 1500,
+  "hoursPer100PlannersOver100": 80,
+  "example": "Budget, forecast, workforce, capex, and reporting with 6 sources, 35 entities, and 180 planners: 250 + 2,450 + 540 + 175 + 64 = 3,479 base hours. On Adaptive (factor 0.8) with 15% PM overhead that is about 3,200 SOW hours."
+}

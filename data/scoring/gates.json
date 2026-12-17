@@ -1,0 +1,66 @@
+{
+  "$comment": "Gates from docs/scoring.md, evaluated after readiness and before scoring. 'ruleOut' removes options; 'timing' sets the timing label for an option (defer beats fix_first beats go_now). 'perOption' gates are tested against each option's platform. Overrides run first: when staying put isn't available, blockers marked overridable become risks to manage.",
+  "version": "1.0.0",
+  "overrides": [
+    {
+      "id": "cannot_stay",
+      "name": "Vendor is ending support or the contract can't be renewed",
+      "when": { "q": "current.contract", "in": ["vendor_ending_support", "cannot_renew"] },
+      "ruleOut": ["keep", "build"],
+      "convertBlockersToRisks": true,
+      "message": "Staying on the current platform isn't available, so failed readiness checks and gates become risks to manage rather than blockers."
+    }
+  ],
+  "gates": [
+    {
+      "id": "no_critical_gaps",
+      "name": "Can't name 2–3 business-critical requirements the current tool can't meet",
+      "when": { "q": "gaps.critical", "in": ["none", "one"] },
+      "ruleOut": ["replace", "build", "hybrid"],
+      "overridable": true,
+      "message": "Without two or three business-critical gaps, a change isn't justified. Keep and extend."
+    },
+    {
+      "id": "never_optimized",
+      "name": "Current platform was never properly optimized",
+      "when": { "q": "current.optimized", "is": "never" },
+      "ruleOut": ["replace", "hybrid"],
+      "timing": { "keep": "fix_first", "build": "fix_first" },
+      "overridable": true,
+      "prerequisite": "Tune up or rebuild the current model before judging the platform.",
+      "message": "The current platform hasn't had a fair test. Tune up or rebuild first."
+    },
+    {
+      "id": "disruptive_events",
+      "name": "ERP change, reorg, acquisition, finance leadership turnover, or a go-live in budget season",
+      "when": { "q": "timing.events", "includesAny": ["erp_change", "reorg", "acquisition", "leadership_turnover", "budget_season_golive"] },
+      "timing": { "replace": "defer", "build": "defer", "hybrid": "defer" },
+      "overridable": false,
+      "message": "Major concurrent change. Defer migrations and builds until it settles."
+    },
+    {
+      "id": "renewal_too_close",
+      "name": "Too close to renewal to migrate safely",
+      "when": { "ref": "derived.renewalTooClose", "is": true },
+      "timing": { "replace": "defer", "hybrid": "defer" },
+      "overridable": false,
+      "message": "Renewal comes before a safe cutover. Extend the current contract now (ask for a 12-month term) and revisit next cycle."
+    },
+    {
+      "id": "statutory_consolidation",
+      "name": "Option can't handle statutory consolidation",
+      "when": { "q": "controls.statConsolInTool", "is": "yes" },
+      "perOption": { "ruleOutIf": { "ref": "option.statutory_consolidation", "lt": 3 } },
+      "overridable": false,
+      "message": "Statutory consolidation must run in the planning platform, and this option can't do it."
+    },
+    {
+      "id": "sox_build",
+      "name": "Option can't meet SOX requirements",
+      "when": { "all": [ { "q": "profile.public", "is": "public_sox" }, { "q": "own.engineering", "notIn": ["dedicated_finance_data"] } ] },
+      "ruleOut": ["build"],
+      "overridable": false,
+      "message": "SOX applies and no dedicated team can own IT general controls for custom finance apps."
+    }
+  ]
+}

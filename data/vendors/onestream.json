@@ -1,0 +1,72 @@
+{
+  "id": "onestream",
+  "name": "OneStream",
+  "vendor": "OneStream (Hg)",
+  "tier": "light",
+  "lastReviewed": "2026-12-17",
+  "summary": "A unified platform for consolidation, close, planning, and reporting on one data model. Suits large enterprises that want consolidation and planning together. Light profile from public sources only.",
+  "facts": [
+    {
+      "id": "onestream.ipo",
+      "claim": "OneStream priced its initial public offering at $20 per share in July 2024 and listed on Nasdaq under the ticker OS.",
+      "source": { "title": "OneStream Announces Pricing of Initial Public Offering", "publisher": "OneStream", "url": "https://www.onestream.com/news/onestream-announces-pricing-of-initial-public-offering/", "published": "2024-07-23" },
+      "retrieved": "2026-12-17",
+      "verification": "headline"
+    },
+    {
+      "id": "onestream.take_private",
+      "claim": "Hg agreed in January 2026 to take OneStream private in a deal valued at $6.4 billion.",
+      "source": { "title": "Buyout Firm Hg to Take OneStream Private in $6.4 Billion Deal", "publisher": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-01-06/buyout-firm-hg-to-take-onestream-private-in-6-4-billion-deal", "published": "2026-01-06" },
+      "retrieved": "2026-12-17",
+      "verification": "headline"
+    },
+    {
+      "id": "onestream.take_private_closed",
+      "claim": "The Hg acquisition closed about three months after it was announced, and OneStream's Class A stock stopped trading on Nasdaq.",
+      "source": { "title": "OneStream closes $6.4B go-private deal with Hg", "publisher": "CFO Dive", "url": "https://www.cfodive.com/news/onestream-closes-64b-go-private-deal-hg/816799/", "published": "2026-04-07" },
+      "retrieved": "2026-12-17",
+      "verification": "read"
+    }
+  ],
+  "assessment": {
+    "basis": "judgment",
+    "assessedOn": "2026-12-17",
+    "capabilities": {
+      "scenario_modeling": 4,
+      "workforce_planning": 3,
+      "connected_xpa": 3,
+      "statutory_consolidation": 5,
+      "close_reporting": 5,
+      "ai_forecasting": 4,
+      "ai_narratives": 3,
+      "performance_scale": 4,
+      "data_latency": 3,
+      "self_service_reporting": 3,
+      "user_experience": 3,
+      "long_range_strategic": 3,
+      "allocation_profitability": 4
+    },
+    "controls": 5,
+    "integration": 4,
+    "roadmap": 3,
+    "talent": 3,
+    "implementationMonths": { "low": 6, "base": 10, "high": 15 },
+    "erpAffinity": [],
+    "rationale": {
+      "controls": "Consolidation-grade controls, audit trail, and workflow.",
+      "integration": "Strong data integration layer with connectors to most ERPs.",
+      "roadmap": "Active AI investment; the 2026 move to private-equity ownership adds some uncertainty on pricing and priorities.",
+      "talent": "Growing partner community; experienced architects are scarce."
+    }
+  },
+  "strengths": [
+    "Consolidation, close, and planning on one data model",
+    "Strong controls for regulated enterprises",
+    "Extensible platform with a marketplace of solutions"
+  ],
+  "watchouts": [
+    "Implementation is substantial; design quality depends on the partner",
+    "Planning flexibility for operational models trails Anaplan and Pigment",
+    "Ownership changed in 2026; watch renewal terms"
+  ]
+}
