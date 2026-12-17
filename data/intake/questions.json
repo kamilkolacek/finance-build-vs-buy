@@ -1,0 +1,121 @@
+{
+  "$comment": "The guided intake. Each question lists what it feeds: readiness checks, gates, scoring criteria, and TCO lines. Defaults marked 'labeledDefault' are synthetic estimates the user should replace with their own numbers. Question ids are stable and are referenced by data/scoring/*.json and data/tco/*.json.",
+  "version": "1.0.0",
+  "sections": [
+    {
+      "id": "profile",
+      "title": "Your company",
+      "intro": "Size and shape drive license counts, implementation scope, and controls.",
+      "questions": [
+        { "id": "profile.revenue", "type": "single", "label": "Annual revenue", "options": [
+          { "value": "lt500m", "label": "Under $500M" }, { "value": "500m_1b", "label": "$500M–$1B" }, { "value": "1b_5b", "label": "$1B–$5B" }, { "value": "5b_20b", "label": "$5B–$20B" }, { "value": "gt20b", "label": "Over $20B" } ],
+          "default": "1b_5b", "feeds": ["memo"] },
+        { "id": "profile.industry", "type": "single", "label": "Industry", "options": [
+          { "value": "software_tech", "label": "Software and technology" }, { "value": "manufacturing", "label": "Manufacturing and industrials" }, { "value": "retail_cpg", "label": "Retail and consumer goods" }, { "value": "healthcare_life_sciences", "label": "Healthcare and life sciences" }, { "value": "financial_services", "label": "Financial services" }, { "value": "professional_services", "label": "Professional services" }, { "value": "other", "label": "Other" } ],
+          "default": "manufacturing", "feeds": ["memo"] },
+        { "id": "profile.public", "type": "single", "label": "Ownership and controls regime", "options": [
+          { "value": "public_sox", "label": "Public company, SOX in scope" }, { "value": "pre_ipo", "label": "Preparing for an IPO" }, { "value": "private_pe", "label": "Private equity owned" }, { "value": "private", "label": "Privately held" } ],
+          "default": "public_sox", "feeds": ["gate:sox_build", "criterion:controls"] },
+        { "id": "profile.entities", "type": "number", "label": "Legal entities in the plan", "min": 1, "max": 2000, "default": 35, "labeledDefault": true, "feeds": ["tco:implementation", "tco:history_validation"] },
+        { "id": "profile.planners", "type": "number", "label": "Planners (people who build or submit plans)", "help": "Licensed contributors and model builders, not report viewers.", "min": 1, "max": 20000, "default": 180, "labeledDefault": true, "feeds": ["criterion:disruption", "tco:subscription", "tco:training", "tco:warehouse_run"] },
+        { "id": "profile.viewers", "type": "number", "label": "Report viewers", "min": 0, "max": 100000, "default": 400, "labeledDefault": true, "feeds": ["tco:subscription"] },
+        { "id": "profile.erp", "type": "single", "label": "Primary ERP", "options": [
+          { "value": "sap_s4", "label": "SAP S/4HANA" }, { "value": "sap_ecc", "label": "SAP ECC" }, { "value": "oracle_fusion", "label": "Oracle Fusion Cloud ERP" }, { "value": "oracle_ebs", "label": "Oracle E-Business Suite" }, { "value": "workday_fin", "label": "Workday Financials" }, { "value": "netsuite", "label": "Oracle NetSuite" }, { "value": "d365", "label": "Microsoft Dynamics 365" }, { "value": "multiple", "label": "Several ERPs" } ],
+          "default": "sap_s4", "feeds": ["criterion:integration"] }
+      ]
+    },
+    {
+      "id": "current",
+      "title": "Your current platform",
+      "intro": "What you own today and what it costs to run.",
+      "questions": [
+        { "id": "current.vendor", "type": "single", "label": "Current planning platform", "options": [
+          { "value": "adaptive", "label": "Workday Adaptive Planning" }, { "value": "anaplan", "label": "Anaplan" }, { "value": "pigment", "label": "Pigment" }, { "value": "oracle_epm", "label": "Oracle EPM Cloud" }, { "value": "onestream", "label": "OneStream" }, { "value": "sac", "label": "SAP Analytics Cloud" }, { "value": "hyperion_onprem", "label": "Oracle Hyperion (on-premises)" }, { "value": "spreadsheets", "label": "Spreadsheets and point tools" } ],
+          "default": "adaptive", "feeds": ["all criteria for keep and build", "tco:subscription"] },
+        { "id": "current.annualCost", "type": "currency", "label": "Current annual subscription or support cost", "help": "Leave blank to use a labeled estimate from the vendor's pricing defaults.", "min": 0, "default": null, "feeds": ["tco:subscription_current", "tco:parallel_run"] },
+        { "id": "current.renewalMonths", "type": "number", "label": "Months until the current contract renews", "min": 0, "max": 60, "default": 14, "labeledDefault": true, "feeds": ["gate:renewal_too_close", "tco:subscription_current"] },
+        { "id": "current.contract", "type": "single", "label": "Can you renew on acceptable terms?", "options": [
+          { "value": "renewable", "label": "Yes, the contract can be renewed" }, { "value": "vendor_ending_support", "label": "No, the vendor is ending support for our version" }, { "value": "cannot_renew", "label": "No, renewal terms are unacceptable or unavailable" } ],
+          "default": "renewable", "feeds": ["override:cannot_stay"] },
+        { "id": "current.optimized", "type": "single", "label": "Was the current platform implemented and tuned well?", "options": [
+          { "value": "optimized", "label": "Yes, well designed and kept current" }, { "value": "partially", "label": "Partly; some areas were never finished" }, { "value": "never", "label": "No; it was never properly optimized" } ],
+          "default": "partially", "feeds": ["gate:never_optimized", "criterion:gap_fit", "criterion:disruption", "tco:keep_rework"] },
+        { "id": "current.processes", "type": "multi", "label": "Processes that run on it today", "options": [
+          { "value": "budget", "label": "Annual budget" }, { "value": "forecast", "label": "Rolling or periodic forecast" }, { "value": "workforce", "label": "Workforce planning" }, { "value": "capex", "label": "Capital planning" }, { "value": "revenue_sales", "label": "Revenue and sales planning" }, { "value": "supply_ops", "label": "Supply and operations planning" }, { "value": "consolidation", "label": "Consolidation" }, { "value": "mgmt_reporting", "label": "Management reporting" }, { "value": "long_range", "label": "Long-range planning" }, { "value": "allocations", "label": "Allocations and profitability" } ],
+          "default": ["budget", "forecast", "workforce", "capex", "mgmt_reporting"], "feeds": ["criterion:disruption", "tco:implementation"] },
+        { "id": "current.adminFte", "type": "number", "label": "Internal admin and model-builder FTEs on the platform", "min": 0, "max": 50, "step": 0.5, "default": 2, "labeledDefault": true, "feeds": ["tco:admin"] },
+        { "id": "current.partnerSpend", "type": "currency", "label": "Annual partner and consultant spend on the platform", "min": 0, "default": 90000, "labeledDefault": true, "feeds": ["tco:partner_support"] },
+        { "id": "current.reports", "type": "number", "label": "Reports and board packages in use", "help": "Count the ones that would have to be rebuilt on a new platform.", "min": 0, "max": 5000, "default": 60, "labeledDefault": true, "feeds": ["tco:reports"] },
+        { "id": "current.historyYears", "type": "number", "label": "Years of history to migrate and validate", "min": 0, "max": 10, "default": 3, "labeledDefault": true, "feeds": ["tco:history_validation"] }
+      ]
+    },
+    {
+      "id": "gaps",
+      "title": "What's missing",
+      "intro": "Name the business-critical requirements the current platform can't meet.",
+      "questions": [
+        { "id": "gaps.selected", "type": "multi", "label": "Gaps the current platform can't close", "optionsFrom": "gaps", "default": [], "feeds": ["criterion:gap_fit", "tco:implementation", "tco:build"] },
+        { "id": "gaps.critical", "type": "single", "label": "How many of those are business-critical, with a named owner and a cost if left unsolved?", "options": [
+          { "value": "none", "label": "None" }, { "value": "one", "label": "One" }, { "value": "two_three", "label": "Two or three" }, { "value": "four_plus", "label": "Four or more" } ],
+          "default": "two_three", "feeds": ["gate:no_critical_gaps"] }
+      ]
+    },
+    {
+      "id": "own",
+      "title": "Ownership and data readiness",
+      "intro": "These describe your team and data, not the options, so they're checked before scoring.",
+      "questions": [
+        { "id": "own.admin", "type": "single", "label": "Is there a named platform admin with protected time?", "options": [
+          { "value": "yes_protected", "label": "Yes, with protected time" }, { "value": "named_no_time", "label": "Named, but it's a side job" }, { "value": "none", "label": "No named admin" } ],
+          "default": "yes_protected", "feeds": ["readiness:ownership", "criterion:ownership"] },
+        { "id": "own.sponsor", "type": "single", "label": "Is there an executive sponsor who settles scope disputes?", "options": [
+          { "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" } ],
+          "default": "yes", "feeds": ["readiness:ownership", "criterion:ownership"] },
+        { "id": "own.hierarchy", "type": "single", "label": "Is there one signed-off hierarchy and one definition per key metric?", "options": [
+          { "value": "yes", "label": "Yes" }, { "value": "partial", "label": "Mostly; a few disputes remain" }, { "value": "no", "label": "No" } ],
+          "default": "partial", "feeds": ["readiness:hierarchy", "tco:contingency"] },
+        { "id": "own.glTie", "type": "single", "label": "Does the last closed period tie to the GL at the planning level without manual adjustments?", "options": [
+          { "value": "yes", "label": "Yes" }, { "value": "minor", "label": "With a few minor manual adjustments" }, { "value": "no", "label": "No" } ],
+          "default": "yes", "feeds": ["readiness:gl_tie", "tco:contingency"] },
+        { "id": "own.modelBuilders", "type": "number", "label": "Internal certified model builders on the current platform", "min": 0, "max": 100, "default": 2, "labeledDefault": true, "feeds": ["criterion:ownership"] },
+        { "id": "own.engineering", "type": "single", "label": "Data and analytics engineering capacity available to finance", "options": [
+          { "value": "none", "label": "None" }, { "value": "shared_bi", "label": "A shared BI or data team, on request" }, { "value": "dedicated_finance_data", "label": "A dedicated finance data team" } ],
+          "default": "shared_bi", "feeds": ["criterion:ownership", "criterion:controls", "gate:sox_build", "tco:build"] },
+        { "id": "own.warehouse", "type": "single", "label": "Enterprise data warehouse", "options": [
+          { "value": "snowflake", "label": "Snowflake" }, { "value": "databricks", "label": "Databricks" }, { "value": "bigquery", "label": "Google BigQuery" }, { "value": "fabric", "label": "Microsoft Fabric" }, { "value": "redshift", "label": "Amazon Redshift" }, { "value": "none", "label": "None" } ],
+          "default": "snowflake", "feeds": ["criterion:integration", "criterion:roadmap", "criterion:gap_fit"] },
+        { "id": "own.warehouseFinance", "type": "single", "label": "How much finance data is in the warehouse?", "options": [
+          { "value": "none", "label": "None" }, { "value": "raw_landed", "label": "Raw ERP tables are landed" }, { "value": "curated_actuals", "label": "Curated, reconciled GL actuals" }, { "value": "finance_data_product", "label": "A governed finance data product (actuals, drivers, hierarchies)" } ],
+          "default": "raw_landed", "feeds": ["criterion:ownership", "criterion:integration", "criterion:disruption", "tco:build"] }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "Timing and controls",
+      "intro": "What else is happening, and what the platform must handle.",
+      "questions": [
+        { "id": "timing.events", "type": "multi", "label": "Changes under way or planned in the next 12 months", "options": [
+          { "value": "erp_change", "label": "ERP change or upgrade" }, { "value": "reorg", "label": "Reorganization" }, { "value": "acquisition", "label": "Acquisition or divestiture" }, { "value": "leadership_turnover", "label": "Finance leadership turnover" }, { "value": "budget_season_golive", "label": "Go-live would land in budget season" } ],
+          "default": [], "feeds": ["gate:disruptive_events", "criterion:disruption"] },
+        { "id": "controls.statConsolInTool", "type": "single", "label": "Must statutory consolidation run in the planning platform?", "options": [
+          { "value": "yes", "label": "Yes" }, { "value": "no", "label": "No, it runs elsewhere or isn't needed" } ],
+          "default": "no", "feeds": ["gate:statutory_consolidation"] },
+        { "id": "controls.sources", "type": "number", "label": "Source systems that feed planning", "min": 1, "max": 100, "default": 6, "labeledDefault": true, "feeds": ["criterion:integration", "tco:implementation"] }
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "Cost inputs",
+      "intro": "Labeled defaults. Replace them with your own rates and quotes.",
+      "questions": [
+        { "id": "cost.partnerRate", "type": "currency", "label": "Blended implementation partner rate ($/hour)", "min": 0, "default": 185, "labeledDefault": true, "feeds": ["tco:implementation", "tco:build"] },
+        { "id": "cost.internalRate", "type": "currency", "label": "Loaded internal finance rate ($/hour)", "min": 0, "default": 95, "labeledDefault": true, "feeds": ["tco:internal_finance_time"] },
+        { "id": "cost.adminLoaded", "type": "currency", "label": "Loaded annual cost of a platform admin ($)", "min": 0, "default": 165000, "labeledDefault": true, "feeds": ["tco:admin"] },
+        { "id": "cost.engineerLoaded", "type": "currency", "label": "Loaded annual cost of a data engineer ($)", "min": 0, "default": 215000, "labeledDefault": true, "feeds": ["tco:build"] },
+        { "id": "replace.target", "type": "single", "label": "Replacement platform to evaluate", "help": "Auto compares every profiled vendor and carries the best fit forward.", "options": [
+          { "value": "auto", "label": "Auto: compare all" }, { "value": "adaptive", "label": "Workday Adaptive Planning" }, { "value": "anaplan", "label": "Anaplan" }, { "value": "pigment", "label": "Pigment" }, { "value": "oracle_epm", "label": "Oracle EPM Cloud" }, { "value": "onestream", "label": "OneStream" }, { "value": "sac", "label": "SAP Analytics Cloud" } ],
+          "default": "auto", "feeds": ["replace and hybrid options"] }
+      ]
+    }
+  ]
+}
