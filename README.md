@@ -37,6 +37,19 @@ Databricks, not a planning engine from scratch.
 4. **TCO:** a 5-year view, including switching costs
 5. **Memo:** a downloadable summary for your CFO
 
+### Default scoring weights
+
+| Criterion | Weight |
+|---|---|
+| Ownership fit: can your team run this option? | 25 |
+| Fit to the named gaps | 20 |
+| 5-year TCO | 20 |
+| Disruption, adoption, and time to value | 10 |
+| Controls and auditability | 10 |
+| Integration and data | 10 |
+| Vendor roadmap and lock-in | 5 |
+| **Total** | **100** |
+
 ## Planned v1 coverage
 
 - **In-depth profiles:** Workday Adaptive Planning, Anaplan, Pigment
